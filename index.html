@@ -598,6 +598,9 @@ const CASES=[
 ];
 const ALSO_TYPE={coolshot:'Web app',sustainflow:'Web platform',fireplace:'Mobile app',etl:'Data pipeline',studentgo:'Mobile app',nerfpawn:'Web platform',lightdrug:'Mobile app',acemyinterview:'Web app',autoreel:'Automation',sherlockui:'Security tool',onepohub:'Web app',acms:'Web app',secureaware:'Security platform',guessify:'Web app',unfollowers:'Browser extension'};
 const CASE_IDS=new Set(CASES.map(c=>c.id));
+/* "Also built" order, most complex first */
+const ALSO_ORDER=['secureaware','acms','sustainflow','acemyinterview','onepohub','coolshot','sherlockui','autoreel','studentgo','fireplace','lightdrug','nerfpawn','etl','guessify','unfollowers'];
+const rank=id=>{const r=ALSO_ORDER.indexOf(id);return r<0?ALSO_ORDER.length:r};
 
 /* gallery: only the case studies */
 CASES.forEach(c=>{
@@ -620,7 +623,7 @@ CASES.forEach(c=>{
 /* also built */
 (function(){
   const list=$('#alsoList');
-  PROJECTS.forEach((p,i)=>{
+  PROJECTS.map((p,i)=>[p,i]).sort((a,b)=>rank(a[0].id)-rank(b[0].id)).forEach(([p,i])=>{
     if(CASE_IDS.has(p.id))return;
     const row=document.createElement('div');
     row.className='also-row';row.tabIndex=0;row.setAttribute('role','button');
