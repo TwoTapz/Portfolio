@@ -23,16 +23,15 @@
   --radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--gold);color:var(--ink)}
 .serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
 
-/* grain */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.035;background-size:180px 180px;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* grain: part of the page background, so scrolling does not re-blend a full-screen layer */
+body{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");background-size:180px 180px}
 
 /* progress */
 #progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:60}
@@ -101,7 +100,6 @@ section{position:relative}
 .stat span{font-size:.82rem;color:var(--bone-3)}
 
 /* work (pinned horizontal) */
-#work{background:linear-gradient(var(--ink),var(--ink))}
 .work-head{padding:16vh var(--gutter) 6vh;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .h-xl{font-family:var(--serif);font-weight:400;font-size:clamp(3.6rem,13vw,12rem);line-height:.9;letter-spacing:-.04em}
 .work-head p{max-width:300px;font-size:.95rem;color:var(--bone-2)}
@@ -894,35 +892,7 @@ const stEl=$('#statement');
 stEl.innerHTML=stEl.textContent.split(' ').map(w=>'<span class="w">'+esc(w)+'</span>').join(' ');
 const words=[...stEl.querySelectorAll('.w')];
 
-/* eased wheel scrolling (desktop mouse only); everything below is driven by one frame loop so the gallery never trails the page */
-const modalEl=$('#modal'),ovEl=$('#overlay');
-const smooth=!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches;
-let sPos=scrollY,target=scrollY,raf=0;
-function loop(){
-  const d=target-sPos;
-  if(Math.abs(d)<.4){sPos=target;scrollTo(0,sPos);onScroll();raf=0;return}
-  sPos+=d*.12;scrollTo(0,sPos);onScroll();raf=requestAnimationFrame(loop);
-}
-function goTo(y){target=Math.max(0,Math.min(docMax,y));if(!raf)raf=requestAnimationFrame(loop)}
-if(smooth){
-  addEventListener('wheel',e=>{
-    if(e.ctrlKey||e.defaultPrevented||modalEl.classList.contains('on')||ovEl.classList.contains('on')||caseEl.classList.contains('on'))return;
-    e.preventDefault();
-    let dy=e.deltaY;if(e.deltaMode===1)dy*=32;else if(e.deltaMode===2)dy*=innerHeight;
-    if(!raf){sPos=target=scrollY}
-    goTo(target+dy);
-  },{passive:false});
-  document.addEventListener('click',e=>{
-    const a=e.target.closest&&e.target.closest('a[href^="#"]');
-    if(!a||a.getAttribute('href').length<2)return;
-    const el=document.querySelector(a.getAttribute('href'));if(!el)return;
-    e.preventDefault();
-    if(!raf){sPos=scrollY}
-    goTo(el.getBoundingClientRect().top+scrollY);
-  });
-}
-/* native scrolling (scrollbar drag, keyboard, touch) */
-addEventListener('scroll',()=>{if(raf)return;sPos=target=scrollY;onScroll()},{passive:true});
+addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{measure();onScroll()});
 addEventListener('load',()=>{measure();onScroll()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();onScroll()});
