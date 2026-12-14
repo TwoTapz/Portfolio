@@ -284,6 +284,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .case-shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:90px}
 .case-shots figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--ink-3);aspect-ratio:16/10}
 .case-shots img{width:100%;height:100%;object-fit:cover;display:block}
+.case-shots.wide{grid-template-columns:1fr}
+.case-shots.wide figure{aspect-ratio:auto}
+.case-shots.wide img{height:auto}
 @media (max-width:900px){
   .card.cs{flex-basis:84vw}
   .also-row{grid-template-columns:1fr;gap:8px;padding:20px 0}
@@ -432,7 +435,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 <section id="work">
   <div class="work-head">
     <h2 class="h-xl serif rv">Selected<br>work</h2>
-    <p class="rv">Three systems in depth, across healthcare, security awareness and open-source compliance. Open one for the full case study.</p>
+    <p class="rv">Three systems in depth, across healthcare, blockchain payments and open-source compliance. Open one for the full case study.</p>
   </div>
   <div class="hs" id="hs">
     <div class="hs-pin">
@@ -535,14 +538,14 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 </div>
 
 <script>
-const PROJECTS = [{"id":"healthsecure","num":"00","name":"HealthSecure","desc":"Blockchain-based healthcare system with smart contract access control, React admin dashboard, Gemini AI health insights, and cryptographic patient data ownership.","tags":["Flutter","React","Solidity","Hardhat","Ganache","Firebase","Gemini AI"],"images":["images/healthsecure-1.jpg","images/healthsecure-2.jpg","images/healthsecure-3.jpg"],"gradient":"linear-gradient(135deg,#023e8a 0%,#00b4d8 100%)","link":null},{"id":"coolshot","num":"01","name":"CoolShot","desc":"Food & beverage ordering web app with role-based access, admin dashboard, QR payment, and real-time order tracking.","tags":["React","TypeScript","Firebase","Google Maps","Vite"],"images":[],"gradient":"linear-gradient(135deg,#7f1500 0%,#ff6b35 100%)","link":null},{"id":"sustainflow","num":"02","name":"SustainFlow","desc":"Full-stack sustainability platform for tracking electricity & water usage, with admin approval workflow, AI chat, and PDF/Excel reporting.","tags":["React","Laravel","PostgreSQL","Supabase","Tailwind"],"images":[],"gradient":"linear-gradient(135deg,#1b4332 0%,#52b788 100%)","link":null},{"id":"fireplace","num":"03","name":"FirePlace","desc":"Mobile risk assessment application for open-burning activity, combining real-time weather data, Google Maps geolocation, and Gemini AI to evaluate environmental safety conditions and recommend safe zones.","tags":["Flutter","Gemini AI","Google Maps API","Firebase"],"images":["images/fireplace-demo.mp4"],"gradient":"linear-gradient(135deg,#5c0000 0%,#ff4d00 100%)","link":null},{"id":"etl","num":"04","name":"ETL Pipeline on Bestbuy","desc":"End-to-end data engineering pipeline that extracts, transforms, and loads large-scale e-commerce product data from Bestbuy.com — encompassing automated web scraping, data cleansing, transformation logic, and visual analytics reporting.","tags":["Python","BeautifulSoup","Pandas","Matplotlib"],"images":[],"gradient":"linear-gradient(135deg,#10002b 0%,#9b5de5 100%)","link":"https://medium.com/@azizeeubaydazrul/group-project-data-engineering-2c2m-is-group-4-993c3107c54a"},{"id":"studentgo","num":"05","name":"StudentGo","desc":"Ride-sharing mobile application designed for UKM students, featuring real-time GPS tracking, driver-passenger matching, and Google Maps navigation to deliver accessible on-campus transportation.","tags":["Android","Java","Firebase","Google Maps"],"images":["images/studentgo-1.jpg","images/studentgo-2.jpg","images/studentgo-3.jpg"],"gradient":"linear-gradient(135deg,#0a2463 0%,#4cc9f0 100%)","link":null},{"id":"nerfpawn","num":"06","name":"Nerf Pawn Shop 2.0","desc":"Full migration of a desktop-based pawn shop management system to a web platform, introducing online product listings, customer-facing purchasing workflows, and digitised inventory and transaction management.","tags":["PHP","MySQL","HTML/CSS/JS","VB"],"images":[],"gradient":"linear-gradient(135deg,#3d1700 0%,#f4a261 100%)","link":null},{"id":"lightdrug","num":"07","name":"Lightdrug Pharmacy","desc":"Mobile pharmacy application with a disease-indexed product catalogue and real-time teleconsultation with licensed doctors, bridging patients with pharmaceutical guidance and on-demand medical services.","tags":["Android","Java","Firebase"],"images":[],"gradient":"linear-gradient(135deg,#1a0030 0%,#a78bfa 100%)","link":null},{"id":"acemyinterview","num":"08","name":"AceMyInterview","desc":"AI-powered mock interview platform delivering voice-based simulations, real-time Gemini LLM feedback, and performance scoring analytics to help candidates practise under realistic interview conditions. 1st Place — SEKOPI Tech Odyssey.","tags":["Next.js","MongoDB","Vapi","Gemini"],"images":[],"gradient":"linear-gradient(135deg,#3a0020 0%,#f72585 100%)","link":null},{"id":"autoreel","num":"09","name":"AutoReel","desc":"Automated short-form video pipeline — feeds Reddit stories through neural TTS narration (edge-tts), AI-timed word-level subtitles via Whisper, background video looping and scaling to portrait, and multi-track audio mixing. Input a story, get a publish-ready MP4. Fully local, zero API keys, zero manual editing.","tags":["Python","edge-tts","faster-whisper","yt-dlp","ffmpeg","Whisper"],"images":[],"gradient":"linear-gradient(135deg,#3d2c00 0%,#f9c74f 100%)","link":null},{"id":"sherlockui","num":"10","name":"Sherlock UI","desc":"OSINT investigation dashboard unifying five lookup sources — username, email, phone, ransomware leak-site and breach-compilation checks — behind one React UI with a FastAPI backend and local search history.","tags":["React","TypeScript","FastAPI","SQLite","Docker"],"images":[],"gradient":"linear-gradient(135deg,#4a0a10 0%,#e63946 100%)","link":null},{"id":"onepohub","num":"11","name":"OnePOHub","desc":"Purchase order tracking app for a vendor business: PO list and detail views, deposit/balance payment recording, SLA tracking, PDF field extraction and a Chart.js dashboard.","tags":["Laravel","Livewire","Tailwind","Chart.js","Docker"],"images":[],"gradient":"linear-gradient(135deg,#4d2f00 0%,#ff9f1c 100%)","link":null},{"id":"secureaware","num":"12","name":"SecureAware Portal","desc":"Security awareness platform for running phishing campaigns and measuring staff behaviour, with an admin dashboard, reporting and Dockerised deployment plus an admin user manual.","tags":["JavaScript","HTML/CSS","Docker","Phishing Simulation"],"images":[],"gradient":"linear-gradient(135deg,#06403a 0%,#2ec4b6 100%)","link":null},{"id":"acms","num":"13","name":"Advance Clinic Management System","desc":"Clinic management system for small practices covering patient records, queue management, consultations, prescriptions, stock, billing and a reporting dashboard. Currently in active development.","tags":["Next.js","TypeScript","Prisma","PostgreSQL","Tailwind"],"images":[],"gradient":"linear-gradient(135deg,#0b2a52 0%,#4895ef 100%)","link":null},{"id":"guessify","num":"14","name":"Guessify","desc":"Music guessing game with Spotify playlist search, filter screen, login, live gameplay and end-of-game scoring, served through serverless API routes on Vercel.","tags":["React","Vite","Tailwind","Spotify API","Vercel"],"images":[],"gradient":"linear-gradient(135deg,#0a3d1d 0%,#1db954 100%)","link":null},{"id":"osslicense","num":"15","name":"OSS License Review","desc":"Client-side SPA that ingests an ORT analyzer export and classifies every dependency license as Approved, Approved with Controls, Risk Review or Denied, using SPDX, ScanCode and Blue Oak data. Includes a Vitest classifier suite.","tags":["React","Vite","Tailwind","SheetJS","Vitest"],"images":[],"gradient":"linear-gradient(135deg,#2d1450 0%,#9b5de5 100%)","link":null},{"id":"unfollowers","num":"16","name":"Instagram Unfollowers Checker","desc":"Chrome extension and console script that compare followers against following to find accounts that do not follow back, with filtering, profile links and one-click copy. Read-only and runs entirely in the browser.","tags":["JavaScript","Chrome Extension","Web API"],"images":[],"gradient":"linear-gradient(135deg,#4a0f35 0%,#f15bb5 100%)","link":null}];
+const PROJECTS = [{"id":"healthsecure","num":"00","name":"HealthSecure","desc":"Blockchain-based healthcare system with smart contract access control, React admin dashboard, Gemini AI health insights, and cryptographic patient data ownership.","tags":["Flutter","React","Solidity","Hardhat","Ganache","Firebase","Gemini AI"],"images":["images/healthsecure-1.jpg","images/healthsecure-2.jpg","images/healthsecure-3.jpg"],"gradient":"linear-gradient(135deg,#023e8a 0%,#00b4d8 100%)","link":null},{"id":"coolshot","num":"01","name":"CoolShot","desc":"Food & beverage ordering web app with role-based access, admin dashboard, QR payment, and real-time order tracking.","tags":["React","TypeScript","Firebase","Google Maps","Vite"],"images":[],"gradient":"linear-gradient(135deg,#7f1500 0%,#ff6b35 100%)","link":null},{"id":"sustainflow","num":"02","name":"SustainFlow","desc":"Full-stack sustainability platform for tracking electricity & water usage, with admin approval workflow, AI chat, and PDF/Excel reporting.","tags":["React","Laravel","PostgreSQL","Supabase","Tailwind"],"images":[],"gradient":"linear-gradient(135deg,#1b4332 0%,#52b788 100%)","link":null},{"id":"fireplace","num":"03","name":"FirePlace","desc":"Mobile risk assessment application for open-burning activity, combining real-time weather data, Google Maps geolocation, and Gemini AI to evaluate environmental safety conditions and recommend safe zones.","tags":["Flutter","Gemini AI","Google Maps API","Firebase"],"images":["images/fireplace-demo.mp4"],"gradient":"linear-gradient(135deg,#5c0000 0%,#ff4d00 100%)","link":null},{"id":"etl","num":"04","name":"ETL Pipeline on Bestbuy","desc":"End-to-end data engineering pipeline that extracts, transforms, and loads large-scale e-commerce product data from Bestbuy.com — encompassing automated web scraping, data cleansing, transformation logic, and visual analytics reporting.","tags":["Python","BeautifulSoup","Pandas","Matplotlib"],"images":[],"gradient":"linear-gradient(135deg,#10002b 0%,#9b5de5 100%)","link":"https://medium.com/@azizeeubaydazrul/group-project-data-engineering-2c2m-is-group-4-993c3107c54a"},{"id":"studentgo","num":"05","name":"StudentGo","desc":"Ride-sharing mobile application designed for UKM students, featuring real-time GPS tracking, driver-passenger matching, and Google Maps navigation to deliver accessible on-campus transportation.","tags":["Android","Java","Firebase","Google Maps"],"images":["images/studentgo-1.jpg","images/studentgo-2.jpg","images/studentgo-3.jpg"],"gradient":"linear-gradient(135deg,#0a2463 0%,#4cc9f0 100%)","link":null},{"id":"nerfpawn","num":"06","name":"Nerf Pawn Shop 2.0","desc":"Full migration of a desktop-based pawn shop management system to a web platform, introducing online product listings, customer-facing purchasing workflows, and digitised inventory and transaction management.","tags":["PHP","MySQL","HTML/CSS/JS","VB"],"images":[],"gradient":"linear-gradient(135deg,#3d1700 0%,#f4a261 100%)","link":null},{"id":"lightdrug","num":"07","name":"Lightdrug Pharmacy","desc":"Mobile pharmacy application with a disease-indexed product catalogue and real-time teleconsultation with licensed doctors, bridging patients with pharmaceutical guidance and on-demand medical services.","tags":["Android","Java","Firebase"],"images":[],"gradient":"linear-gradient(135deg,#1a0030 0%,#a78bfa 100%)","link":null},{"id":"acemyinterview","num":"08","name":"AceMyInterview","desc":"AI-powered mock interview platform delivering voice-based simulations, real-time Gemini LLM feedback, and performance scoring analytics to help candidates practise under realistic interview conditions. 1st Place — SEKOPI Tech Odyssey.","tags":["Next.js","MongoDB","Vapi","Gemini"],"images":[],"gradient":"linear-gradient(135deg,#3a0020 0%,#f72585 100%)","link":null},{"id":"autoreel","num":"09","name":"AutoReel","desc":"Automated short-form video pipeline — feeds Reddit stories through neural TTS narration (edge-tts), AI-timed word-level subtitles via Whisper, background video looping and scaling to portrait, and multi-track audio mixing. Input a story, get a publish-ready MP4. Fully local, zero API keys, zero manual editing.","tags":["Python","edge-tts","faster-whisper","yt-dlp","ffmpeg","Whisper"],"images":[],"gradient":"linear-gradient(135deg,#3d2c00 0%,#f9c74f 100%)","link":null},{"id":"sherlockui","num":"10","name":"Sherlock UI","desc":"OSINT investigation dashboard unifying five lookup sources — username, email, phone, ransomware leak-site and breach-compilation checks — behind one React UI with a FastAPI backend and local search history.","tags":["React","TypeScript","FastAPI","SQLite","Docker"],"images":[],"gradient":"linear-gradient(135deg,#4a0a10 0%,#e63946 100%)","link":null},{"id":"onepohub","num":"11","name":"OnePOHub","desc":"Purchase order tracking app for a vendor business: PO list and detail views, deposit/balance payment recording, SLA tracking, PDF field extraction and a Chart.js dashboard.","tags":["Laravel","Livewire","Tailwind","Chart.js","Docker"],"images":[],"gradient":"linear-gradient(135deg,#4d2f00 0%,#ff9f1c 100%)","link":null},{"id":"secureaware","num":"12","name":"SecureAware Portal","desc":"Security awareness platform for running phishing campaigns and measuring staff behaviour, with an admin dashboard, reporting and Dockerised deployment plus an admin user manual.","tags":["JavaScript","Node.js","PostgreSQL","Docker","Phishing Simulation"],"images":[],"gradient":"linear-gradient(135deg,#06403a 0%,#2ec4b6 100%)","link":null},{"id":"acms","num":"13","name":"Advance Clinic Management System","desc":"Clinic management system for small practices covering patient records, queue management, consultations, prescriptions, stock, billing and a reporting dashboard. Currently in active development.","tags":["Next.js","TypeScript","Prisma","PostgreSQL","Tailwind"],"images":[],"gradient":"linear-gradient(135deg,#0b2a52 0%,#4895ef 100%)","link":null},{"id":"guessify","num":"14","name":"Guessify","desc":"Music guessing game with Spotify playlist search, filter screen, login, live gameplay and end-of-game scoring, served through serverless API routes on Vercel.","tags":["React","Vite","Tailwind","Spotify API","Vercel"],"images":[],"gradient":"linear-gradient(135deg,#0a3d1d 0%,#1db954 100%)","link":null},{"id":"osslicense","num":"15","name":"OSS License Review","desc":"Client-side SPA that ingests an ORT analyzer export and classifies every dependency license as Approved, Approved with Controls, Risk Review or Denied, using SPDX, ScanCode and Blue Oak data. Includes a Vitest classifier suite.","tags":["React","Vite","Tailwind","SheetJS","Vitest"],"images":[],"gradient":"linear-gradient(135deg,#2d1450 0%,#9b5de5 100%)","link":null},{"id":"unfollowers","num":"16","name":"Instagram Unfollowers Checker","desc":"Chrome extension and console script that compare followers against following to find accounts that do not follow back, with filtering, profile links and one-click copy. Read-only and runs entirely in the browser.","tags":["JavaScript","Chrome Extension","Web API"],"images":[],"gradient":"linear-gradient(135deg,#4a0f35 0%,#f15bb5 100%)","link":null},{"id":"chainedshop","num":"17","name":"ChainedShop","desc":"Game shop that accepts USDC on a testnet, with gasless payments and items that can be minted as NFTs.","tags":["Golang","React","TypeScript","Solidity","PostgreSQL","Docker"],"images":["images/chainedshop-1.jpg","images/chainedshop-2.jpg","images/chainedshop-3.jpg"],"gradient":"linear-gradient(135deg,#0d1b3e 0%,#2f6fed 100%)","link":null}];
 const ICON={
  'java':'openjdk','python':'python','c++':'cplusplus','javascript':'javascript','typescript':'typescript','php':'php','golang':'go','dart':'dart','kotlin':'kotlin','solidity':'solidity',
  'react':'react','next.js':'nextdotjs','flutter':'flutter','laravel':'laravel','nodejs':'nodedotjs','flask':'flask','tailwind':'tailwindcss','html':'html5','css':'css','html/css/js':'html5',
  'mysql':'mysql','firebase':'firebase','mongodb':'mongodb','cloudinary':'cloudinary','git':'git','github':'github','docker':'docker','postman':'postman',
  'postgresql':'postgresql','supabase':'supabase','vite':'vite','android':'android','pandas':'pandas','google maps':'googlemaps','google maps api':'googlemaps','gemini':'googlegemini','gemini ai':'googlegemini',
  'fastapi':'fastapi','sqlite':'sqlite','chart.js':'chartdotjs','livewire':'livewire','prisma':'prisma','spotify api':'spotify','vercel':'vercel','vitest':'vitest','chrome extension':'googlechrome','ffmpeg':'ffmpeg','ethereum':'ethereum',
- 'node.js':'nodedotjs','datadog':'datadog','playwright':'playwright','selenium':'selenium','grafana':'grafana','jira':'jira','prometheus':'prometheus','opentelemetry':'opentelemetry','mailgun':'mailgun','cloud functions':'firebase','web3.js':'web3dotjs','express':'express','nginx':'nginx','bootstrap':'bootstrap','electron':'electron'
+ 'node.js':'nodedotjs','datadog':'datadog','playwright':'playwright','selenium':'selenium','grafana':'grafana','jira':'jira','prometheus':'prometheus','opentelemetry':'opentelemetry','mailgun':'mailgun','cloud functions':'firebase','web3.js':'web3dotjs','go':'go','express':'express','nginx':'nginx','bootstrap':'bootstrap','electron':'electron'
 };
 function pill(name){
   const slug=ICON[name.toLowerCase()];
@@ -570,17 +573,17 @@ const CASES=[
           ['Records stay off-chain','Health data lives in Firebase. Only a record hash and a storage pointer go on-chain, so the chain proves what was recorded without exposing it.'],
           ['One app, two roles','The Flutter app gives patients their records, appointments and notifications, and gives doctors a patient list plus appointment and record views. An AI health assistant is powered by Gemini.'],
           ['An admin who sees the system','The React dashboard onboards doctors, manages roles, runs backups and embeds a Ganache block explorer. Firestore security rules and cloud functions handle access and email notifications.']]},
- {id:'secureaware',num:'01',name:'SecureAware Portal',sub:'Security awareness and phishing simulation platform',
-  gradient:'linear-gradient(135deg,#06403a 0%,#2ec4b6 100%)',images:['images/secureaware-1.jpg'],note:'Illustrative mock-up with sample data. It shows the kind of dashboard the platform provides and is not a screenshot of the real system.',
-  summary:'Run phishing simulations and staff assessments, then report on them in one place.',
-  p:['SecureAware Portal runs security awareness programmes: simulated phishing campaigns and staff assessments, with admin dashboards and automated reporting.',
-     'It is a Node.js and PostgreSQL backend with a browser front end of 39 admin screens, plus the public quiz, invite and preview pages, deployed with Docker behind an Nginx reverse proxy.'],
-  facts:[['Role','Full-stack, from scratch to production'],['Period','2026'],['Status','In production'],['Built for','Zetrix AI / MYEG team, on their request to automate it'],['Scale','39 admin screens, 110 API routes, 64 database migrations'],['Programmes','Phishing simulation and staff assessment'],['Reports','Executive and campaign reports as Word documents'],['Delivery','Dockerised, with an admin user manual']],
-  stack:['JavaScript','Node.js','Express','PostgreSQL','Docker','Nginx'],
-  blocks:[['Two apps, one database','Employee quiz-taking runs as a separate public app that never receives admin secrets. The admin app has its own route, and Nginx splits traffic between them.'],
-          ['Keys never reach the browser','Phishing campaigns run through a server-side proxy to GoPhish, so its API key stays on the server. Sessions live in PostgreSQL, with rate limiting and an audit log.'],
-          ['Reports in one click','Executive summary and campaign reports are generated as Word documents from templates, with charts rendered on the server.'],
-          ['Runs on a schedule','Quiz invitations, reminders, escalations and data-retention cleanup run from schedulers, and load-test scripts check the app under sustained traffic.']]},
+ {id:'chainedshop',num:'01',name:'ChainedShop',sub:'USDC game shop with gasless payments and NFT items',
+  gradient:'linear-gradient(135deg,#0d1b3e 0%,#2f6fed 100%)',images:['images/chainedshop-1.jpg','images/chainedshop-2.jpg','images/chainedshop-3.jpg'],wide:true,
+  summary:'A game shop where players pay in USDC without ever needing ETH for gas.',
+  p:['ChainedShop is a demo game shop that accepts USDC on the Base Sepolia testnet. Players sign in with Xsolla Login, buy from an Xsolla Store catalog and, with the built-in wallet, only sign a message: the server submits the payment and pays the gas.',
+     'A purchase can be minted as an ERC-721 item, after which the contract, not the database, decides who owns it. Items can be sent to another wallet or gifted by link. It is a Go API with PostgreSQL, a React and TypeScript front end and a Solidity contract.'],
+  facts:[['Role','Full-stack, built solo'],['Period','2026'],['Status','Working on testnet'],['Context','xSolla School project'],['Network','Base Sepolia, with Circle\u2019s test USDC'],['Tests','Go test suite and 138 Vitest tests'],['Admin','Payment trace graph and relayer balance monitor']],
+  stack:['Golang','React','TypeScript','Solidity','PostgreSQL','Docker','Vite','viem','Web3Auth'],
+  blocks:[['Gasless by design','The wallet signs an EIP-3009 transfer authorization. The server takes the amount, recipient and expiry from the order, never from the request, and pays the gas. The signature nonce is derived from the order ID, so an order is paid on chain only once.'],
+          ['Items you really own','A purchase can be minted as an ERC-721 whose token ID comes from the order, so it cannot be minted twice. Owners move items by signing an EIP-712 message, again with no gas.'],
+          ['Gift by link','An item moves to a one-time wallet whose key lives only in the link and is never sent to the server. A friend opens it, signs in and claims it.'],
+          ['Every payment traceable','An admin view graphs player, wallet, order, item and holder, and flags transfers that match no order. It also warns when the gas wallet runs low.']]},
  {id:'osslicense',num:'02',name:'OSS License Review',sub:'Open-source license risk review',
   gradient:'linear-gradient(135deg,#2d1450 0%,#9b5de5 100%)',images:['images/osslicense-1.jpg','images/osslicense-2.jpg','images/osslicense-3.jpg'],
   summary:'Turn an open-source dependency report into a clear approve-or-review decision.',
@@ -593,7 +596,7 @@ const CASES=[
           ['Bring your own export','Upload an ORT spreadsheet or analyzer JSON, or pick a file from S3, then filter, search and export the reviewed results to Excel.'],
           ['Tested like a product','22 unit tests cover the classifier, so a policy change is checked before it reaches a review.']]}
 ];
-const ALSO_TYPE={coolshot:'Web app',sustainflow:'Web platform',fireplace:'Mobile app',etl:'Data pipeline',studentgo:'Mobile app',nerfpawn:'Web platform',lightdrug:'Mobile app',acemyinterview:'Web app',autoreel:'Automation',sherlockui:'Security tool',onepohub:'Web app',acms:'Web app',guessify:'Web app',unfollowers:'Browser extension'};
+const ALSO_TYPE={coolshot:'Web app',sustainflow:'Web platform',fireplace:'Mobile app',etl:'Data pipeline',studentgo:'Mobile app',nerfpawn:'Web platform',lightdrug:'Mobile app',acemyinterview:'Web app',autoreel:'Automation',sherlockui:'Security tool',onepohub:'Web app',acms:'Web app',secureaware:'Security platform',guessify:'Web app',unfollowers:'Browser extension'};
 const CASE_IDS=new Set(CASES.map(c=>c.id));
 
 /* gallery: only the case studies */
@@ -697,48 +700,25 @@ function dgFig(title,lede,svg,cap){
   return '<figure class="dg"><h4>'+title+'</h4><p class="lede">'+lede+'</p><div class="dg-scroll">'+svg+'</div><figcaption>'+cap+'</figcaption></figure>';
 }
 
-/* SecureAware Portal: how traffic reaches the two apps (mechanism only, no addresses or hostnames) */
-function ssFlow(){
-  const k=dgKit('ss'),T=k.T,R=k.R,box=k.box,arrow=k.arrow,poly=k.poly;
-  let o=k.head(1160,540,'Flowchart: employees reach the public quiz app through the Imperva edge and Nginx; admins reach the admin app only from the VPN. Both apps use PostgreSQL, and only the admin app talks to GoPhish, the mail server and registry lookups.');
-  /* docker zone */
-  o+=R(360,40,556,480,'dg-zone',14)+T(378,62,'dg-ztitle','DOCKER COMPOSE · ONE HOST');
-  /* clients + edge */
-  o+=box(16,96,160,64,'Employees',['quiz by invite link']);
-  o+=box(16,366,160,64,'Admins',['on the VPN']);
-  o+=box(212,96,120,64,'Imperva',['public edge'],{ext:1});
-  o+=T(272,184,'dg-note','/admin requests','middle')+T(272,197,'dg-note','arriving here','middle')+T(272,210,'dg-note','are denied','middle');
-  /* nginx */
-  o+=R(376,96,164,360,'dg-box');
-  o+=T(458,232,'dg-name','Nginx','middle');
-  ['single entry, port 80','real client IP from','X-Forwarded-For','re-resolves upstreams','every 10 seconds','180 s read timeout','for bulk email sends'].forEach((t,i)=>{o+=T(458,250+i*15,'dg-sub',t,'middle')});
-  o+=R(386,112,144,32,'dg-chip',16)+T(458,132,'dg-chip-t','/  →  public','middle');
-  o+=R(386,382,144,32,'dg-hot-chip',16)+T(458,402,'dg-hot-t','/admin  →  VPN only','middle');
-  /* apps */
-  o+=box(596,96,150,80,'app-public',['invite-link quizzes','holds no secrets']);
-  o+=box(596,296,150,204,'app-admin',['login and sessions','GoPhish proxy','reports (Word)','schedulers','holds the secrets'],{hot:1});
-  /* db */
-  o+=box(780,206,120,84,'PostgreSQL 16',['sessions, quizzes,','audit log']);
-  /* externals */
-  o+=box(960,350,184,44,'GoPhish',[],{ext:1});
-  o+=box(960,402,184,44,'Mail server (SMTP)',[],{ext:1});
-  o+=box(960,454,184,44,'Registry (RDAP)',[],{ext:1});
-  /* arrows */
-  o+=arrow(176,128,212,128);
-  o+=arrow(332,128,386,128);
-  o+=arrow(176,398,386,398,{hot:1})+T(281,388,'dg-lbl','VPN pool only','middle');
-  o+=arrow(530,128,596,128);
-  o+=arrow(530,398,596,398,{hot:1});
-  o+=poly('746,128 764,128 764,236 780,236');
-  o+=poly('746,330 764,330 764,262 780,262');
-  o+=arrow(746,372,960,372,{hot:1})+T(853,362,'dg-lbl','API key stays here','middle');
-  o+=arrow(746,424,960,424)+T(853,414,'dg-lbl','rate-limited mail','middle');
-  o+=arrow(746,476,960,476)+T(853,466,'dg-lbl','bot-click checks','middle');
+/* ChainedShop: how a gasless purchase moves */
+function csFlow(){
+  const k=dgKit('cs'),T=k.T,arrow=k.arrow;
+  const X={p:150,a:420,d:650,c:880};
+  const lanes=[['p','Player','React app'],['a','Shop API','Go'],['d','PostgreSQL','orders and items'],['c','Base Sepolia','USDC · ShopItems']];
+  const rows=[['p','a','create order (SKU)'],['a','d','save price from Xsolla catalog'],['p','a','signature only, no gas',1],['a','c','transferWithAuthorization',1],
+    ['c','a','watcher sees USDC Transfer'],['a','d','mark paid, deliver item'],['p','a','mint as NFT (optional)'],['a','c','mint ERC-721',1]];
+  const Y0=118,DY=46,H=Y0+(rows.length-1)*DY+36;
+  let o=k.head(1000,H,'Sequence diagram: the player creates an order and signs a payment authorization, the Go API submits it to Base Sepolia and pays the gas, a watcher sees the USDC transfer and marks the order paid, and the item can then be minted as an NFT.');
+  lanes.forEach(l=>{const x=X[l[0]];
+    o+='<line class="dg-life" x1="'+x+'" y1="62" x2="'+x+'" y2="'+(H-12)+'"/>'+k.R(x-80,14,160,46,'dg-box',9)+T(x,34,'dg-name',l[1],'middle')+T(x,50,'dg-sub',l[2],'middle')});
+  rows.forEach((r,i)=>{const y=Y0+i*DY,x1=X[r[0]],x2=X[r[1]],hot=!!r[3],dir=x2>x1?1:-1;
+    o+='<circle class="dg-num-c" cx="30" cy="'+y+'" r="11"/>'+T(30,y+4,'dg-num',i+1,'middle')+'<circle class="'+(hot?'dg-hot-dot':'dg-dot')+'" cx="'+x1+'" cy="'+y+'" r="3.5"/>';
+    o+=arrow(x1,y,x2-dir*3,y,{hot:hot})+T((x1+x2)/2,y-9,'dg-lbl',r[2],'middle')});
   o+='</svg>';
-  return dgFig('How traffic reaches the apps',
-    'One Nginx entry point splits the public quiz app from the admin app. The admin side is gated twice: by the VPN allow-list and by holding every secret itself.',
+  return dgFig('How a gasless purchase moves',
+    'Follow the numbers top to bottom. The player signs, the server pays the gas, and the chain confirms the payment.',
     o,
-    'Employees reach the public quiz app through the Imperva edge and Nginx. The admin app only accepts the VPN pool, so a request that arrives through Imperva is denied on /admin. Only app-admin holds the GoPhish, mail and session secrets, and both apps share one PostgreSQL database.');
+    'The order is marked paid only when the watcher sees the USDC transfer on chain, the same path used for a normal wallet payment.');
 }
 
 /* OSS License Review: how a license becomes a status (all in the browser) */
@@ -841,8 +821,8 @@ function openCase(id){
     '<div class="case-grid"><div class="case-copy">'+c.p.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>'+
     '<dl class="facts">'+c.facts.map(f=>'<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>').join('')+
     '<div><dt>Stack</dt><dd class="tags">'+c.stack.map(pill).join('')+'</dd></div></dl></div>'+
-    (c.id==='healthsecure'?hsStack()+hsDiagram():c.id==='secureaware'?ssFlow():c.id==='osslicense'?ossFlow():'')+'<div class="case-blocks">'+c.blocks.map(b=>'<div><h4>'+esc(b[0])+'</h4><p>'+esc(b[1])+'</p></div>').join('')+'</div>'+
-    (rest.length?'<div class="case-shots">'+rest.map(r=>'<figure><img loading="lazy" decoding="async" src="'+esc(r)+'" alt=""></figure>').join('')+'</div>':'');
+    (c.id==='healthsecure'?hsStack()+hsDiagram():c.id==='chainedshop'?csFlow():c.id==='osslicense'?ossFlow():'')+'<div class="case-blocks">'+c.blocks.map(b=>'<div><h4>'+esc(b[0])+'</h4><p>'+esc(b[1])+'</p></div>').join('')+'</div>'+
+    (rest.length?'<div class="case-shots'+(c.wide?' wide':'')+'">'+rest.map(r=>'<figure><img loading="lazy" decoding="async" src="'+esc(r)+'" alt=""></figure>').join('')+'</div>':'');
   caseEl.classList.add('on');caseEl.setAttribute('aria-hidden','false');caseEl.scrollTop=0;
   document.body.style.overflow='hidden';$('#cX').focus({preventScroll:true});
 }
@@ -966,7 +946,7 @@ const GROUPS=[
  ['Languages & Backend',['Java','Python','C++','PHP','Golang','NodeJS','Laravel','Flask','FastAPI','REST API','Cloud Functions']],
  ['Databases',['MySQL','PostgreSQL','MongoDB','Firebase','Supabase','SQLite','Prisma']],
  ['AI',['Gemini AI','Vapi','Whisper']],
- ['Blockchain',['Solidity','Hardhat','Ganache','Ethereum','Web3.js','web3dart']],
+ ['Blockchain',['Solidity','Hardhat','Ganache','Ethereum','Web3.js','web3dart','viem']],
  ['DevOps & Tools',['Git','GitHub','Docker','Postman','Jira','Vercel','Cloudinary','Nginx','Mailgun']],
  ['Testing & Observability',['Playwright','Selenium','Datadog','Grafana','Prometheus','OpenTelemetry']],
  ['Data & Analytics',['Power BI','RapidMiner','Pandas','Matplotlib','BeautifulSoup','Data Analytics']],
