@@ -242,6 +242,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .card:hover .more{background:var(--bone);color:var(--ink);border-color:var(--bone)}
 
 /* also built */
+#automation{padding:6vh var(--gutter) 0}
 #also{padding:6vh var(--gutter) 16vh}
 .also-head h3{font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:34px}
 .also{border-top:1px solid var(--line)}
@@ -444,6 +445,11 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   </div>
 </section>
 
+<section id="automation">
+  <div class="also-head"><h3 class="serif rv">Automation</h3></div>
+  <div class="also" id="autoList"></div>
+</section>
+
 <section id="also">
   <div class="also-head"><h3 class="serif rv">Also built</h3></div>
   <div class="also" id="alsoList"></div>
@@ -609,7 +615,7 @@ const CASES=[
 const ALSO_TYPE={coolshot:'Web app',sustainflow:'Web platform',fireplace:'Mobile app',etl:'Data pipeline',studentgo:'Mobile app',nerfpawn:'Web platform',lightdrug:'Mobile app',acemyinterview:'Web app',autoreel:'Automation',sherlockui:'Security tool',onepohub:'Web app',acms:'Web app',secureaware:'Security platform',guessify:'Web app',unfollowers:'Browser extension',jobflow:'AI workflow'};
 const CASE_IDS=new Set(CASES.map(c=>c.id));
 /* "Also built" order, most complex first */
-const ALSO_ORDER=['secureaware','acms','sustainflow','acemyinterview','jobflow','onepohub','coolshot','sherlockui','autoreel','studentgo','fireplace','lightdrug','nerfpawn','etl','guessify','unfollowers'];
+const ALSO_ORDER=['secureaware','acms','sustainflow','jobflow','acemyinterview','onepohub','coolshot','sherlockui','autoreel','studentgo','fireplace','lightdrug','nerfpawn','etl','guessify','unfollowers'];
 const rank=id=>{const r=ALSO_ORDER.indexOf(id);return r<0?ALSO_ORDER.length:r};
 
 /* gallery: only the case studies */
@@ -630,9 +636,10 @@ CASES.forEach(c=>{
   track.appendChild(el);
 });
 
-/* also built */
+/* automation projects get their own list; everything else is "also built" */
+const AUTOMATION=new Set(['jobflow','autoreel','etl']);
 (function(){
-  const list=$('#alsoList');
+  const list=$('#alsoList'),autoList=$('#autoList');
   PROJECTS.map((p,i)=>[p,i]).sort((a,b)=>rank(a[0].id)-rank(b[0].id)).forEach(([p,i])=>{
     if(CASE_IDS.has(p.id))return;
     const row=document.createElement('div');
@@ -642,7 +649,7 @@ CASES.forEach(c=>{
     const open=()=>p.link?window.open(p.link,'_blank','noopener'):openModal(i);
     row.addEventListener('click',open);
     row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
-    list.appendChild(row);
+    (AUTOMATION.has(p.id)?autoList:list).appendChild(row);
   });
 })();
 
